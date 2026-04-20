@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DODGEM</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Josefin+Sans:wght@100;300;400;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- MENU SCREEN -->
+  <div id="screen-menu" class="screen active">
+    <div class="game-frame">
+      <div class="menu-title">DODGEM</div>
+      <div class="menu-buttons">
+        <button class="btn-main" id="btn-start">START</button>
+        <button class="btn-secondary" id="btn-rule">RULE</button>
+        <button class="btn-secondary" id="btn-quit">QUIT</button>
+      </div>
+      <button class="sound-btn" id="btn-sound" title="Toggle Sound">
+        <span id="sound-icon">🔇</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- GAME MODE SCREEN -->
+  <div id="screen-mode" class="screen">
+    <div class="game-frame">
+      <button class="close-btn" id="btn-close-mode">✕</button>
+      <div class="modal-panel">
+        <div class="modal-section">
+          <div class="modal-label">GAME MODE:</div>
+          <div class="mode-options">
+            <button class="diamond-btn active" data-mode="pvp">PLAYER vs PLAYER</button>
+            <button class="diamond-btn" data-mode="pva">PLAYER vs AI</button>
+          </div>
+        </div>
+        <div class="modal-section">
+          <div class="modal-label">BOARD SIZE:</div>
+          <div class="size-options">
+            <button class="size-btn active" data-size="3">3 x 3</button>
+            <button class="size-btn" data-size="4">4 x 4</button>
+            <button class="size-btn" data-size="5">5 x 5</button>
+          </div>
+        </div>
+        <button class="fight-btn" id="btn-fight">FIGHT! ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RULE SCREEN -->
+  <div id="screen-rule" class="screen">
+    <div class="game-frame">
+      <button class="close-btn" id="btn-close-rule">✕</button>
+      <div class="rule-panel">
+        <div class="rule-title">RULE</div>
+        <div class="rule-content">
+          <p><strong>Mục tiêu:</strong> Đưa tất cả quân cờ của bạn ra ngoài bàn cờ trước đối thủ.</p>
+          <p>⚫ <strong>Quân Đen</strong> đi lên trên, xuống dưới, sang phải và có thể đi ra ngoài bàn cờ nếu ở cột ngoài cùng bên phải.</p>
+          <p>⚪ <strong>Quân Trắng</strong> đi sang trái, sang phải, lên trên và có thể đi ra ngoài bàn cờ nếu ở hàng trên cùng.</p>
+          <p> Mỗi lượt chỉ được di chuyển <strong>1 quân</strong> sang ô trống liền kề (ngang hoặc dọc).</p>
+          <p>Trò chơi kết thúc khi 1 trong 2 người chơi đưa được hết các quân cờ của mình ra ngoài hoặc chặn không cho quân đối phương di chuyển.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIT CONFIRM SCREEN -->
+  <div id="screen-quit" class="screen">
+    <div class="game-frame">
+      <div class="menu-title">DODGEM</div>
+      <div class="confirm-modal">
+        <div class="confirm-text">ARE YOU SURE ?</div>
+        <div class="confirm-btns">
+          <button class="confirm-no" id="btn-no">✕</button>
+          <button class="confirm-yes" id="btn-yes">✓</button>
+        </div>
+      </div>
+      <div class="menu-buttons faded">
+        <div class="btn-faded">RULE</div>
+        <div class="btn-faded">QUIT</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div id="screen-game" class="screen">
+    <div class="game-frame">
+      <div class="game-header">
+        <div class="header-icons">
+          <button class="icon-btn" id="btn-home">⌂</button>
+          <button class="icon-btn" id="btn-restart">↺</button>
+        </div>
+        <div class="game-title">DODGEM</div>
+        <div class="header-spacer"></div>
+      </div>
+      <div class="game-body">
+        <div id="board-container"></div>
+        <div class="game-sidebar">
+          <div class="sidebar-box turn-box">
+            <div class="sidebar-label">TURN</div>
+            <div class="turn-piece" id="turn-indicator"></div>
+          </div>
+          <div class="sidebar-box score-box">
+            <div class="sidebar-label">SCORE</div>
+            <div class="score-row">
+              <div class="score-item">
+                <div class="score-piece black-piece">♟</div>
+                <div class="score-num" id="score-black">0</div>
+              </div>
+              <div class="score-item">
+                <div class="score-piece white-piece">♙</div>
+                <div class="score-num" id="score-white">0</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WINNER SCREEN -->
+  <div id="screen-winner" class="screen">
+    <div class="game-frame">
+      <div class="result-title winner-title" id="result-label">WINNER</div>
+      <div class="result-piece" id="result-piece"></div>
+      <div class="result-btns">
+        <button class="icon-btn-lg" id="btn-home2">⌂</button>
+        <button class="icon-btn-lg" id="btn-restart2">↺</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="dist/main.js"></script>
+</body>
+</html>
