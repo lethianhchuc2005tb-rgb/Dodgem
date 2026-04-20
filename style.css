@@ -90,17 +90,18 @@ body {
   justify-content: center;
 }
 
-/* ===== CLOSE BUTTON ===== */
+/* ===== CLOSE BUTTON (ĐÍNH GÓC VIỀN) ===== */
 .close-btn {
   position: absolute;
-  top: -18px;
-  right: -18px;
-  width: 44px;
-  height: 44px;
+  /* Kéo ngược nút lên trên và sang phải đúng bằng 1/2 kích thước (40px / 2 = 20px) */
+  top: -20px;    
+  right: -20px;  
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
-  background: #fff;
-  border: 3px solid #111;
-  font-size: 1.1rem;
+  background: #fff;        
+  border: 3px solid #111;  
+  font-size: 1.2rem;
   font-weight: bold;
   color: #e00;
   cursor: pointer;
@@ -108,51 +109,66 @@ body {
   align-items: center;
   justify-content: center;
   z-index: 10;
+  /* Đổ bóng nhẹ để nút tách biệt khỏi viền đen bên dưới */
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  transition: all 0.2s ease;
+}
+
+/* Hiệu ứng hover mềm mại hơn khi nằm trong thẻ */
+.close-btn:hover {
+  background: #ffeeee;     /* Hiện nền đỏ nhạt khi di chuột */
+  transform: scale(1.1);   /* Hơi phóng to nhẹ */
 }
 
 /* ===== MODE SCREEN ===== */
 .modal-panel {
-  background: #d8d8d8;
-  border-radius: 20px;
-  padding: 32px 40px;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 40px 48px;
   width: 700px;
+  position: relative; 
+  /* Thêm viền đen sắc nét */
+  border: 3px solid #111;
+  /* Đổ bóng nhẹ cho khung panel tách biệt khỏi viền ngoài */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
 }
 
-.modal-section { margin-bottom: 28px; }
+.modal-section { 
+  margin-bottom: 36px; 
+}
 
 .modal-label {
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.15em;
   margin-bottom: 16px;
-  color: #111;
+  color: #777; /* Chữ nhạt đi một chút để nhường spotlight cho các nút */
 }
 
+/* ===== CÁC TÙY CHỌN CHẾ ĐỘ CHƠI ===== */
 .mode-options {
   display: flex;
-  gap: 24px;
+  gap: 20px;
 }
 
 .diamond-btn {
   flex: 1;
-  background: #b0b0b0;
-  color: #2b2b2b;
-  border: 2px solid #8b8b8b;
-  padding: 16px 24px;
+  background: transparent;
+  color: #555;
+  border: 2px solid #ddd;
+  border-radius: 12px; /* Bo góc mềm mại, bỏ hẳn clip-path */
+  padding: 18px 24px;
   font-family: 'Josefin Sans', sans-serif;
-  font-size: 0.9rem;
-  font-weight: 500;
+  font-size: 1rem;
+  font-weight: 600;
   letter-spacing: 0.1em;
   cursor: pointer;
-  clip-path: polygon(12px 0%, calc(100% - 12px) 0%, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0% 50%);
-  opacity: 0.78;
-  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s, box-shadow 0.2s, opacity 0.2s;
+  transition: all 0.3s ease;
 }
+
 .diamond-btn:hover {
-  background: #8f8f8f;
-  color: #fff;
-  border-color: #5f5f5f;
-  opacity: 0.95;
+  border-color: #aaa;
+  color: #111;
 }
 
 .diamond-btn.active {
@@ -160,39 +176,39 @@ body {
   color: #fff;
   border-color: #111;
   font-weight: 700;
-  opacity: 1;
-  transform: translateY(-1px);
-  box-shadow: 0 7px 14px rgba(0, 0, 0, 0.25);
+  /* Hiệu ứng nổi bật, có chiều sâu */
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+  transform: translateY(-3px);
 }
 
+/* ===== CÁC TÙY CHỌN KÍCH THƯỚC BÀN CỜ ===== */
 .size-options {
   display: flex;
-  gap: 24px;
+  gap: 20px;
   justify-content: flex-start;
 }
 
 .size-btn {
-  width: 90px;
-  height: 90px;
-  background: #b7b7b7;
-  color: #2a2a2a;
-  border: 2px solid #8a8a8a;
+  width: 80px;
+  height: 80px;
+  background: transparent;
+  color: #555;
+  border: 2px solid #ddd;
+  border-radius: 16px; /* Bo góc vuông hiện đại */
   font-family: 'Josefin Sans', sans-serif;
-  font-size: 1.1rem;
+  font-size: 1.3rem;
   font-weight: 600;
   cursor: pointer;
-  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
-  opacity: 0.8;
-  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s, box-shadow 0.2s, opacity 0.2s;
+  transition: all 0.3s ease;
   display: flex;
   align-items: center;
   justify-content: center;
 }
+
 .size-btn:hover {
-  background: #919191;
-  color: #fff;
-  border-color: #5f5f5f;
-  opacity: 0.95;
+  border-color: #aaa;
+  color: #111;
+  transform: scale(1.05);
 }
 
 .size-btn.active {
@@ -200,66 +216,218 @@ body {
   color: #fff;
   border-color: #111;
   font-weight: 700;
-  opacity: 1;
-  transform: scale(1.1);
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+  transform: scale(1.08) translateY(-3px);
 }
 
+/* ===== NÚT BẮT ĐẦU (FIGHT) ===== */
 .fight-btn {
   display: block;
   margin-left: auto;
-  background: #2a9a2a;
+  background: #111; /* Đổi sang màu đen cho tông xuyệt tông */
   color: #fff;
   border: none;
-  padding: 14px 28px;
+  border-radius: 30px; /* Nút hình con nhộng (pill shape) */
+  padding: 16px 40px;
   font-family: 'Josefin Sans', sans-serif;
-  font-size: 1rem;
+  font-size: 1.1rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.2em;
   cursor: pointer;
-  clip-path: polygon(0% 0%, calc(100% - 16px) 0%, 100% 50%, calc(100% - 16px) 100%, 0% 100%);
-  transition: background 0.2s;
+  transition: all 0.3s ease;
 }
-.fight-btn:hover { background: #1a7a1a; }
 
-/* ===== RULE SCREEN ===== */
+.fight-btn:hover {
+  background: #222;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+  transform: translateY(-2px);
+}
+/* ===== RULE SCREEN (HOÀN CHỈNH) ===== */
 .rule-panel {
-  background: #d8d8d8;
-  border-radius: 20px;
-  padding: 32px 48px;
-  width: 750px;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 24px 32px; 
+  width: 760px; 
+  max-width: 100%;
   position: relative;
+  border: 3px solid #111;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
 }
 
 .rule-title {
-  font-size: 2.2rem;
+  font-size: 1.6rem; 
   font-weight: 700;
   letter-spacing: 0.2em;
   text-align: center;
-  margin-bottom: 24px;
+  margin-bottom: 16px; 
   color: #111;
-  text-shadow: 2px 2px 0 #aaa, -1px -1px 0 #fff;
 }
 
-.rule-content p {
+/* KHÔI PHỤC: Bố cục xếp 2 thẻ nằm ngang */
+.rule-cards {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+/* Thẻ Trắng Viền Đen (Neo-Minimalist) */
+.rule-card {
+  background: #fff; 
+  border: 3px solid #111; 
+  border-radius: 12px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  /* Đã xóa thuộc tính box-shadow */
+  overflow: hidden;
+  transition: transform 0.2s ease;
+}
+
+.rule-card:hover {
+  /* Chỉ đẩy thẻ lên trên một chút để tạo tương tác, bỏ dịch chuyển ngang */
+  transform: translateY(-4px); 
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
   font-size: 1rem;
-  line-height: 1.9;
-  color: #222;
-  letter-spacing: 0.03em;
+  font-weight: 700;
+  color: #111; 
+  letter-spacing: 0.1em;
+  background: #fff; 
+  border-bottom: 3px solid #111; 
+}
+
+/* KHÔI PHỤC: Kích thước khung Icon quân cờ */
+.piece-icon {
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+
+.rule-card .piece-white, 
+.rule-card .piece-black {
+  background: transparent;
+  color: #111;
+  border: none;
+  text-shadow: none;
+  font-size: 1.6rem;
+}
+
+.card-inner {
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.inner-section {
+  background: #f8f8f8; 
+  border: 2px solid #ddd;
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+
+.section-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #666;
+  letter-spacing: 0.1em;
+  margin-bottom: 6px;
+}
+
+.move-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #222; 
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.arrow {
+  display: inline-block;
+  width: 20px;
+  color: #111;
+  font-weight: bold;
+}
+
+.highlight-section {
+  background: #fff;
+  border-left: 4px solid #111; 
+}
+
+.highlight-text {
+  color: #444;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  letter-spacing: 0.05em;
+}
+
+.highlight-text strong {
+  color: #111;
+  font-weight: 700;
+}
+
+.win-card {
+  background: #fff;
+  border: 3px solid #111;
+  padding: 12px 16px;
+  border-radius: 8px;
+  /* Đã xóa thuộc tính box-shadow */
+  transition: transform 0.2s ease;
+}
+
+.win-card:hover {
+  transform: translateY(-2px);
+}
+
+.win-card .section-label {
+  color: #111;
+}
+
+.win-text {
+  color: #333;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.05em;
+}
+
+.win-text strong {
+  color: #111;
+  font-weight: 700;
 }
 
 /* ===== QUIT SCREEN ===== */
 .confirm-modal {
-  background: #ccc;
+  background: #d8d8d8; /* Màu xám nền khớp với thiết kế */
   border-radius: 16px;
   padding: 32px 60px;
   text-align: center;
-  margin-bottom: 20px;
-  border: 2px solid #999;
+  border: 3px solid #111; /* Viền đen dày dặn chuẩn form */
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2); /* Thêm bóng đổ để popup nổi bần bật lên trên */
+  
+  /* Biến khối này thành Popup đè lên trên */
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -40%); /* Căn giữa và đẩy lên trên một chút để che vừa đẹp các nút */
+  z-index: 100;
 }
 
 .confirm-text {
   font-size: 1.5rem;
+  font-weight: 600;
   letter-spacing: 0.1em;
   margin-bottom: 24px;
   color: #111;
@@ -275,28 +443,44 @@ body {
   width: 54px;
   height: 54px;
   border-radius: 50%;
-  border: 3px solid #999;
+  border: 3px solid #111; /* Trả lại viền đen cho 2 nút bấm */
   background: #fff;
-  font-size: 1.4rem;
+  font-size: 1.5rem;
+  font-weight: bold;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.15s;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
+
 .confirm-no { color: #e00; }
 .confirm-yes { color: #2a9a2a; }
-.confirm-no:hover, .confirm-yes:hover { transform: scale(1.15); }
 
-.faded { opacity: 0.35; pointer-events: none; }
+.confirm-no:hover, .confirm-yes:hover { 
+  transform: scale(1.15); 
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+/* Chỉnh lại 2 nút chìm phía sau cho giống hệt Menu chính */
+.faded { 
+  opacity: 0.3; 
+  pointer-events: none; 
+}
+
 .btn-faded {
   background: #111;
   color: #fff;
   border-radius: 40px;
-  padding: 14px 0;
+  padding: 16px 0; /* Khớp 100% kích thước nút secondary ở màn hình chính */
   text-align: center;
-  font-size: 1rem;
-  letter-spacing: 0.12em;
+  font-size: 1.15rem;
+  letter-spacing: 0.15em;
+  margin-bottom: 16px; /* Tạo khoảng cách giống gap ở menu */
+}
+
+.btn-faded:last-child {
+  margin-bottom: 0;
 }
 
 /* ===== GAME SCREEN ===== */
@@ -321,7 +505,7 @@ body {
   color: #111;
 }
 
-.header-spacer { width: 88px; }
+.header-spacer { width: 136px; }
 
 .icon-btn {
   background: none;
@@ -454,7 +638,11 @@ body {
 
 .score-piece { font-size: 2rem; }
 .black-piece { color: #111; }
-.white-piece { color: #bbb; -webkit-text-stroke: 1px #888; }
+.white-piece { 
+  color: #2c2c2c; 
+  -webkit-text-stroke: 0;
+  text-shadow: none; 
+}
 .score-num {
   font-size: 1.4rem;
   font-weight: 700;
@@ -462,42 +650,60 @@ body {
   color: #111;
 }
 
-/* ===== WINNER/LOSER SCREEN ===== */
+/* ===== WINNER/LOSER SCREEN (FLAT STYLE) ===== */
 .result-title {
   font-size: 5rem;
   font-weight: 700;
-  letter-spacing: 0.15em;
-  margin-bottom: 20px;
+  letter-spacing: 0.25em;
+  margin-bottom: 32px;
 }
 
 .winner-title.win { color: #2a9a2a; }
 .winner-title.lose { color: #e00; }
 
 .result-piece {
-  font-size: 7rem;
-  margin-bottom: 32px;
+  font-size: 8rem;
+  margin-bottom: 64px;
   line-height: 1;
+
+  width: 100%;
+  display: flex;
+  justify-content: center;
 }
 
 .result-btns {
   display: flex;
-  gap: 32px;
+  gap: 100px;
+  justify-content: center;
 }
 
 .icon-btn-lg {
-  background: none;
-  border: 3px solid #333;
+  background: none; /* Giữ nền trong suốt ban đầu */
+  border: 3px solid #333; /* Viền mỏng hơn chút cho thanh thoát */
   border-radius: 50%;
   width: 64px;
   height: 64px;
-  font-size: 1.8rem;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.15s, transform 0.15s;
+  padding: 0;
+  color: #333;
+  /* Đã xóa thuộc tính box-shadow để làm phẳng */
+  
+  /* Thêm hiệu ứng chuyển động mượt mà cho phóng to và tô màu */
+  transition: transform 0.2s ease-in-out, background-color 0.2s ease-in-out;
 }
-.icon-btn-lg:hover { background: #f0f0f0; transform: scale(1.1); }
+
+.icon-btn-lg svg {
+  display: block;
+}
+
+/* THÊM: Hiệu ứng khi di chuột (Hover) */
+.icon-btn-lg:hover {
+  transform: scale(1.1); /* Phóng to nhẹ (10%) */
+  background-color: rgba(0, 0, 0, 0.05); /* Tô màu nền xám siêu nhạt */
+}
 
 /* ===== AI THINKING ===== */
 .ai-thinking {

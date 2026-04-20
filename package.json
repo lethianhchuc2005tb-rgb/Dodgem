@@ -2,12 +2,11 @@
   "name": "dodgem",
   "version": "1.0.0",
   "description": "DODGEM - Board Game",
-  "main": "main.cjs",
-  "type": "module",
+  "main": "main.js",
   "scripts": {
     "build": "tsc",
     "watch": "tsc -w",
-    "electron": "electron .",
+    "start": "electron .",
     "electron:dev": "tsc && electron .",
     "dist:win": "electron-builder --win",
     "dist:mac": "electron-builder --mac",
@@ -17,9 +16,10 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "typescript": "^6.0.2",
-    "electron": "^33.0.0",
-    "electron-builder": "^25.0.0"
+    "electron": "^33.4.11",
+    "electron-builder": "^25.0.0",
+    "electron-packager": "^17.1.2",
+    "typescript": "^6.0.2"
   },
   "build": {
     "appId": "com.dodgem.game",
@@ -31,19 +31,10 @@
       "index.html",
       "style.css",
       "dist/**/*",
-      "main.cjs"
+      "main.js"
     ],
     "win": {
-      "target": "nsis",
-      "icon": "icon.ico"
-    },
-    "mac": {
-      "target": "dmg",
-      "icon": "icon.icns"
-    },
-    "linux": {
-      "target": "AppImage",
-      "icon": "icon.png"
+      "target": "nsis"
     },
     "nsis": {
       "oneClick": false,
