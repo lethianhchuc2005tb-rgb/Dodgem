@@ -112,6 +112,6 @@ export function showResult(winner: string, isPva: boolean): void {
     label.textContent = winner === 'black' ? 'WINNER' : 'WINNER';
     label.className = 'result-title winner-title win';
     pieceEl.textContent = PIECES[winner];
-    pieceEl.style.color = winner === 'black' ? '#111' : '#bbb';
+    pieceEl.style.color = winner === 'black' ? '#111' : '#2c2c2c';
   }
 }

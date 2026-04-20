@@ -219,15 +219,27 @@ document.getElementById('btn-restart')?.addEventListener('click', () => { SFX.bu
 document.getElementById('btn-home2')?.addEventListener('click', () => { SFX.button(); showScreen('screen-menu'); });
 document.getElementById('btn-restart2')?.addEventListener('click', () => { SFX.button(); startGame(); });
 
-// === SỬA SOUND ICON BAN ĐẦU + CLICK ===
+// === QUẢN LÝ ĐỒNG BỘ NÚT ÂM THANH TRÊN MỌI MÀN HÌNH ===
 const soundBtn = document.getElementById('btn-sound');
-const soundIcon = document.getElementById('sound-icon');
-
-// Đặt mặc định là BẬT khi mới vào game
 let soundOn = true;
-if (soundIcon) soundIcon.textContent = '🔊';
+
+// Hàm cập nhật tất cả icon loa trên giao diện
+function updateSoundDisplay() {
+  document.querySelectorAll('.sound-icon-text').forEach(icon => {
+    icon.textContent = soundOn ? '🔊' : '🔇';
+  });
+}
+
+// Khởi tạo hiển thị ban đầu khi mới vào game
+updateSoundDisplay();
 
 soundBtn?.addEventListener('click', () => {
-  soundOn = toggleSound();           // toggleSound() đã xử lý logic bên trong audio.ts
-  if (soundIcon) soundIcon.textContent = soundOn ? '🔊' : '🔇';
+  soundOn = toggleSound(); // Hàm từ audio.ts
+  updateSoundDisplay();    // Cập nhật lại toàn bộ icon
+});
+
+// Lắng nghe sự kiện click cho nút loa trong màn hình lúc đang chơi
+document.getElementById('btn-sound-game')?.addEventListener('click', () => {
+  soundOn = toggleSound();
+  updateSoundDisplay();
 });
