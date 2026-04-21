@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DODGEM</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Josefin+Sans:wght@100;300;400;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- MENU SCREEN -->
+  <div id="screen-menu" class="screen active">
+    <div class="game-frame">
+      <div class="menu-title">DODGEM</div>
+      <div class="menu-buttons">
+        <button class="btn-main" id="btn-start">START</button>
+        <button class="btn-secondary" id="btn-rule">RULE</button>
+        <button class="btn-secondary" id="btn-quit">QUIT</button>
+      </div>
+      <button class="sound-btn" id="btn-sound" title="Toggle Sound">
+        <span class="sound-icon-text" id="sound-icon">🔇</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- GAME MODE SCREEN -->
+  <div id="screen-mode" class="screen">
+    <div class="game-frame">
+      
+      <div class="modal-panel">
+        <button class="close-btn" id="btn-close-mode">✕</button>
+        <div class="modal-section">
+          <div class="modal-label">GAME MODE:</div>
+          <div class="mode-options">
+            <button class="diamond-btn active" data-mode="pvp">PLAYER vs PLAYER</button>
+            <button class="diamond-btn" data-mode="pva">PLAYER vs AI</button>
+          </div>
+        </div>
+        <div class="modal-section">
+          <div class="modal-label">BOARD SIZE:</div>
+          <div class="size-options">
+            <button class="size-btn active" data-size="3">3 x 3</button>
+            <button class="size-btn" data-size="4">4 x 4</button>
+            <button class="size-btn" data-size="5">5 x 5</button>
+          </div>
+        </div>
+        <button class="fight-btn" id="btn-fight">FIGHT! ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RULE SCREEN -->
+  <div id="screen-rule" class="screen">
+    <div class="game-frame">
+      
+      <div class="rule-panel">
+        <button class="close-btn" id="btn-close-rule">✕</button>
+        <div class="rule-title">RULE</div>
+        <div class="rule-content">
+          <div class="rule-cards">
+            
+            <div class="rule-card">
+              <div class="card-header">
+                <div class="piece-icon piece-white">♙</div>
+                <span>QUÂN TRẮNG</span>
+              </div>
+              <div class="card-inner">
+                <div class="inner-section">
+                  <div class="section-label">CÁCH DI CHUYỂN</div>
+                  <div class="move-list">
+                    <div><span class="arrow">←</span> Sang trái</div>
+                    <div><span class="arrow">→</span> Sang phải</div>
+                    <div><span class="arrow">↑</span> Lên trên</div>
+                  </div>
+                </div>
+                <div class="inner-section highlight-section">
+                  <div class="section-label">THOÁT KHỎI BÀN CỜ</div>
+                  <div class="highlight-text">Khi ở <strong>hàng trên cùng</strong>, nhấn đúp để thoát khỏi bàn cờ</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="rule-card">
+              <div class="card-header">
+                <div class="piece-icon piece-black">♟</div>
+                <span>QUÂN ĐEN</span>
+              </div>
+              <div class="card-inner">
+                <div class="inner-section">
+                  <div class="section-label">CÁCH DI CHUYỂN</div>
+                  <div class="move-list">
+                    <div><span class="arrow">↑</span> Lên trên</div>
+                    <div><span class="arrow">↓</span> Xuống dưới</div>
+                    <div><span class="arrow">→</span> Sang phải</div>
+                  </div>
+                </div>
+                <div class="inner-section highlight-section">
+                  <div class="section-label">THOÁT KHỎI BÀN CỜ</div>
+                  <div class="highlight-text">Khi ở <strong>cột ngoài cùng bên phải</strong>, nhấn đúp để thoát khỏi bàn cờ</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="rule-card win-card">
+            
+            <div class="section-label">⌨️ PHÍM THOÁT</div>
+            <div class="win-text">Khi quân đang ở <strong>hàng/cột cần thoát</strong>, chọn quân đó rồi nhấn <strong>E</strong> hoặc <strong>nhấp đúp</strong> vào ô đó để thoát khỏi bàn cờ</div>
+          </div>
+
+          <div class="rule-card win-card">
+            
+            <div class="section-label">🏆 KẾT THÚC TRÒ CHƠI</div>
+            <div class="win-text">Khi một bên đưa hết quân ra ngoài <strong>hoặc</strong> ngăn đối phương không còn nước đi</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIT CONFIRM SCREEN -->
+  <div id="screen-quit" class="screen">
+    <div class="game-frame">
+      
+      <div class="menu-title">DODGEM</div>
+      <div class="menu-buttons faded">
+        <button class="btn-main">START</button>
+        <button class="btn-secondary">RULE</button>
+        <button class="btn-secondary">QUIT</button>
+      </div>
+      
+      <button class="sound-btn faded">
+        <span class="sound-icon-text">🔇</span>
+      </button>
+
+      <div class="confirm-modal">
+        <div class="confirm-text">ARE YOU SURE ?</div>
+        <div class="confirm-btns">
+          <button class="confirm-no" id="btn-no">✕</button>
+          <button class="confirm-yes" id="btn-yes">✓</button>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div id="screen-game" class="screen">
+    <div class="game-frame">
+      <div class="game-header">
+        <div class="header-icons">
+          <button class="icon-btn" id="btn-home" title="Về Menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+          </button>
+          
+          <button class="icon-btn" id="btn-restart" title="Chơi lại">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M23 4v6h-6"></path>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+          </button>
+          
+          <button class="icon-btn" id="btn-sound-game" title="Bật/Tắt âm thanh">
+            <span class="sound-icon-text">🔇</span>
+          </button>
+        </div>
+        
+        <div class="game-title">DODGEM</div>
+        <div class="header-spacer"></div>
+      </div>
+      <div class="game-body">
+        <div id="board-container"></div>
+        <div class="game-sidebar">
+          <div class="sidebar-box turn-box">
+            <div class="sidebar-label">TURN</div>
+            <div class="turn-piece" id="turn-indicator"></div>
+          </div>
+          <div class="sidebar-box score-box">
+            <div class="sidebar-label">SCORE</div>
+            <div class="score-row">
+              <div class="score-item">
+                <div class="score-piece black-piece">♟</div>
+                <div class="score-num" id="score-black">0</div>
+              </div>
+              <div class="score-item">
+                <div class="score-piece white-piece">♙</div>
+                <div class="score-num" id="score-white">0</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WINNER SCREEN -->
+  <div id="screen-winner" class="screen">
+    <div class="game-frame">
+      <div class="result-title winner-title" id="result-label">WINNER</div>
+      <div class="result-piece" id="result-piece"></div>
+      <div class="result-btns">
+        <button class="icon-btn-lg" id="btn-home2" title="Về Menu">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+        </button>
+        <button class="icon-btn-lg" id="btn-restart2" title="Chơi lại">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 4v6h-6"></path>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="dist/main.js"></script>
+</body>
+</html>
